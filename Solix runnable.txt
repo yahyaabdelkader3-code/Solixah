@@ -1,0 +1,471 @@
+pcall(function()getgenv().__solix_boot=true end) SOLIX_T0 = os.clock() SOLIX_GENV = (type(getgenv) == "function" and getgenv()) or nil SOLIX_NULL = setmetatable({}, { __index = function(t, k) if k == "new" then return function() return t end end return t end, __newindex = function() end, __call = function() return nil end, __tostring = function() return "SOLIX_NULL" end }) do local seen, cnt, t0 = {}, {}, {} SOLIX_STUB = function(msg) if not seen[msg] then seen[msg] = true warn("[solix-run] unrecovered code reached: " .. tostring(msg)) end local now = os.clock() if now - (t0[msg] or 0) > 1 then t0[msg] = now cnt[msg] = 0 end cnt[msg] += 1 if cnt[msg] > 5000 then error("[solix-run] runaway loop at " .. tostring(msg), 2) end end end -- [run-fix] code the deobfuscator could not recover calls SOLIX_STUB instead of error(): warns once, then carries on
+local spill_0 = {}; spill_0.luraph_geniter = function(f, s, c)
+	return coroutine.wrap(function()
+		for a, b, v3, d, e, g, h, i in f, s, c do
+			coroutine.yield(true, {a, b, v3, d, e, g, h, i})
+		end
+
+		while true do
+			coroutine.yield(false)
+		end
+	end)
+end
+
+spill_0.v3 = game
+spill_0.Workspace = game:GetService("Workspace")
+
+if not game:IsLoaded() then
+	game.Loaded:Wait()
+	task.wait(2)
+end
+
+local localPlayer = game:GetService("Players").LocalPlayer
+local HttpService = game:GetService("HttpService")
+
+-- webhook relay helpers: relay removed, kept as inert stubs so existing call sites still run
+local function fn50(arg)
+	if arg == nil then
+		return ""
+	end
+	return tostring(arg)
+end
+
+local function fn51()
+	return true
+end
+
+task.spawn(function()
+	local n72 = 378400033
+	local n73 = 336389377
+
+																					local tbl10, fn52, v29, v30, v31, v32, n75
+																					-- [run-fix] these came from the string decoder (fn52) that strtab inlining removed; it always returned 337634022
+																					v29, v30, v31, v32 = 337634022, 337634022, 337634022, 337634022
+
+																					do
+																						local n
+
+																						do
+																							if false then -- [run-fix] Luraph anti-tamper (key spill_0.tbl never set -> froze forever)
+																								while true do
+																								end
+																							end
+
+																							local n76
+																							n76 = 350195136
+																							tbl10 = { "@game/rivals/core/safeRequire", "function", "Instance", "ModuleScript", "@game/rivals/core/runtimeHelpers", "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ", "0123456789", "abcdefghijklmnopqrstuvwxyz0123456789", "#", "table", "RBXScriptConnection", "@game/rivals/core/ConnectionRegistry", "connection", "@game/rivals/core/EventBus", "@share/Signal", "on_shoot", "on_shoot_bulk", "hit_effects", "on_sound_wanted", "ragebot_melee", "ragebot_attack", "local_health_changed", "auto_heal_begin", "auto_heal_end", "local_character_added", "equipped_item_changed", "duel_round_new", "duel_round_ended", "duel_roster_changed", "duel_left", "esp_dueler_added", "esp_dueler_removed", "esp_remove_all", "esp_chams_changed", "esp_name_changed", "esp_color_changed", "esp_fill_changed", "highlight_changed", "local_highlight_changed", "world_esp_added", "skybox_changed", "weather_changed", "animation_player_changed", "gradient_option_changed", "string", "", "\x00debounce_", "thread", "@game/rivals/core/eventConsumers", "WorldSkybox", "WeatherController", "ensure_combat_overlay_loop", "combat_target_indicators_ensure_highlight", "refresh_character_visuals", "play_custom_shoot_sound", "@game/rivals/core/UiLibraryBootstrap", "@feature/BaseFeature", "solix/cache/LibraryV2.luau", "solix/cache/LibraryV2.lua", "cache/LibraryV2.luau", "cache/LibraryV2.lua", "solix_ui.lua", "solix/solix_ui.lua", "Solix/solix_ui.lua", "LibraryV2.luau", "Line", "Drawing", "[solix-ui] load_drawing_library start", "[solix-ui] load_drawing_library native Drawing", "[solix-ui] drawinglib.luau cdn fetch start", "drawinglib.luau", "[solix-ui] load_drawing_library FAIL invalid body", "[solix-ui] load_drawing_library loadstring FAIL", "CosmeticsChanger", "AddTargetHud", "AddCosmeticChanger", "solix_ui_build_20", "[solix-ui] load_bootstrap_library start", "[solix-ui] library body stale; forcing CDN fetch", "[solix-ui] library cdn fetch start", "[solix-ui] CDN library still stale (need redeploy LibraryV2.luau with solix_ui_build_20)", "[solix-ui] load_bootstrap_library FAIL invalid body", "[solix-ui] library loadstring FAIL", "[solix-ui] library execute start", "Library", "[solix-ui] fetch_bootstrap_modules start", "esp.luau", "[solix-ui] esp.luau cdn fetch FAIL", "[solix-ui] drawinglib.luau cdn fetch FAIL", "[solix-ui] library cdn prefetch start", "[solix-ui] fetch_bootstrap_modules sync return", "@game/rivals/core/FontCatalog", "http://45.43.163.142:25576", "Inter", "Tahoma", "Minecraftia", "Silkscreen", "ProggyClean", "Made Bold", "Fortnite", "Phantom Forces", "InterSemibold.ttf", "ttf", "Tahoma.ttf", "Minecraftia.ttf", "Silkscreen.ttf", "ProggyClean.ttf", "MadeBold.otf", "otf", "fortnite.otf", "^(.+)/[^/]+$", "Font", ".otf", ".ttf", ".font", "fonts/families", "/audio/", "/fonts/", " ", "%%20", ".", "assetId", "discord%.gg", "<!DOCTYPE", "Regular", "normal", "/fortnite.otf", "@game/rivals/core/ThreadRegistry", "thread:", "@game/rivals/core/Defer", "defer", "defer_item:", "@game/rivals/core/AssetLoader", "number", "rbxassetid://", "rbxassetid://(%d+)", "^(%d+)$", "rbxasset://", "http", "@game/rivals/core/FrameLoops", "heartbeat:", "render", "tamper_watch", "heartbeat", "render:", "@game/rivals/core/IntegrityGateController", "shared env", "shared missing", "r", "shared.r", "ABSCX", "@game/rivals/core/Signals", "suspended", "@game/rivals/core/CameraModeGuardController", "CameraMode", "PlayerModule", "DevComputerCameraMode", "DevTouchCameraMode", "@game/rivals/core/PlayerCache", "@game/rivals/core/FighterPlayerCache", "fighters_cache_refresh", "Player", "@game/rivals/core/FlagSync", "silent_aim_enabled", "top_bool", "combat", "aimbot_enabled", "bool", "aimbot", "enabled", "aimbot_config", "ragebot_enabled", "ragebot_config", "aim_assist_enabled", "aim_assist_config", "aim_assist_disable_on_flash", "disable_on_flash", "aim_assist_disable_on_smoked", "disable_on_smoked", "aim_assist_strength", "strength", "silent_aim_disable_on_flash", "silent_aim_config", "silent_aim_disable_on_smoked", "aimbot_disable_on_flash", "aimbot_disable_on_smoked", "triggerbot_disable_on_flash", "triggerbot_config", "triggerbot_disable_on_smoked", "triggerbot_enable_on_scope", "enable_on_scope", "silent_aim_enable_on_scope", "silent_aim_manipulation", "manipulation", "silent_aim_manipulation_distance", "manipulation_distance", "aimbot_enable_on_scope", "aim_assist_enable_on_scope", "trigger_bot_enabled", "trigger_bot", "flickbot_enabled", "flickbot_config", "kill_aura_enabled", "kill_aura", "kill_aura_wallcheck", "wallcheck", "kill_aura_range", "range", "kill_aura_fire_interval", "fire_interval", "kill_aura_max_targets", "max_targets", "kill_aura_target_switch_delay", "target_switch_delay", "kill_aura_require_weapon", "require_weapon", "kill_aura_show_target", "show_target", "melee_always_backstab_enabled", "melee_exploits", "always_backstab_enabled", "melee_always_backstab", "misc_auto_heal_enabled", "misc", "auto_heal", "misc_auto_heal", "misc_subspace_tripmine_auto_trigger", "subspace_tripmine", "auto_trigger", "misc_subspace_tripmine", "misc_subspace_tripmine_team_trigger", "team_trigger", "esp_player_enabled", "esp", "esp_player", "bullet_tracers_enabled_flag", "visuals", "bullet_tracers", "@game/rivals/core/HookRestore", "s", "[C]", "__index", "n", "^_*solix", "@game/rivals/core/UnloadSequence", "Elements", "Toggle", "modules", "unloadSteps[", "]: unknown step ", "@game/rivals/core/unloadSteps", "toggles", "call", "esp_unload", "silent_aim_clear_manipulation", "destroy", "PlayerCache", "PerformanceController", "bullet_tracer_controller", "GunTracersController", "TracerLeakGuard", "CameraEffectsController", "PostEffectsController", "WorldFovController", "RenderingToggle", "CloudsController", "LightingController", "BackgroundNoiseController", "LocalHurtFeedbackController", "VignetteController", "HurtEffect", "VanillaHitEffectsController", "HitText", "KillEffects", "KillSay", "HitChams", "HitScreenOverlayController", "HitNotifyController", "HitFeedbackDispatcher", "CharacterVisuals", "HudReloadProgress", "HudSpectatorList", "HudCombatTargetIndicators", "HudTargetHud", "HudDuelStats", "ClientDuelTracker", "DuelRoundLifecycle", "CombatTargetingContext", "CameraRotationEncoder", "HudContractAlerts", "CenterIndicatorPanel", "RagebotStatusIndicator", "HitVisualEffectsController", "CombatHitHooks", "CombatShootHooks", "WeaponStatusOverride", "EffectOverridesController", "Spinbot", "AntiAim", "PerfectBlock", "ThirdPerson", "SoundVisualizer", "MovementMechanics", "NoDashCooldown", "MovementRecorder", "AnimationPlayer", "DisplayStatSpoofController", "NameSpoofer", "PlayerListSpoofer", "InsetFpsFix", "ServerSpoofer", "PlayerStatSpoofer", "KeysSpoofer", "RankSpoofer", "AvatarSpoofer", "DeviceSpoofer", "LeaderboardSpoofer", "ProfileSpoofer", "EnemySpoofer", "Aimbot", "Flickbot", "AimAssist", "Triggerbot", "KillAura", "SilentAimHooks", "SilentAimCore", "CombatTargetCache", "ScopeZoom", "MeleeExploits", "WeaponMods", "MaulSlamMultiplier", "ThrowablesAntiAim", "GunStateHooks", "GameModuleResolvers", "RagebotMelee", "RagebotFakePosition", "RagebotKillTrap", "RagebotDebugOverlay", "RagebotVoid", "RagebotInWallAi", "RagebotInWall", "RagebotDesyncCore", "TamperGuard", "DesyncCore", "CombatOverlayLoop", "VisualsFollow", "SilentAimFov", "EspWorld", "EspChams", "EspOverrideAppearance", "EspPlayer", "FontManager", "VisualsConfigSync", "VisualsBootstrap", "ModDetection", "HackerDetection", "AutoHeal", "AutoMatchController", "MiscAutomationController", "SubspaceTripmine", "CameraModeGuard", "FighterPlayerCache", "MapBoundsHelpers", "UiLibraryBootstrap", "CdnAssets", "IntegrityGate", "PageShells", "TargetHudWidget", "TriggerbotUi", "AimAssistUi", "FlickbotUi", "RagebotUi", "SilentAimFovUi", "CrosshairAndHudUi", "ThrowablesUi", "PostCombatBoot", "MiscSettingsDefaults", "MiscAutomationUi", "KillSayUi", "SpoofersUiTail", "MovementBoot", "BulletTracersUi", "HitAndKillEffectsUi", "CrosshairFlagSync", "WorldVisualsUi", "ViewmodelVisualsUi", "SkinChangerUi", "EspChamsUi", "EspRenderUi", "TargetHudAndExtrasUi", "CharacterVisualsUi", "MovementMechanicsUi", "MovementRecorderUi", "AnimationPlayerUi", "CombatSettingsDefaults", "CombatExploitsUi", "SilentAimAndAimbotUi", "DeferredVisualsBuilder", "LocalHurtAttackerIndicatorsController", "ViewmodelRuntime", "ViewmodelCosmeticsPipeline", "FighterCameraHooks", "ArmOverrideController", "ToolAnimationController", "ViewModelChangeNotifier", "ScrollSkinController", "ViewmodelShadingController", "ViewmodelOffsetController", "ViewmodelChamsController", "OverrideWeaponController", "OverrideWeaponFpsController", "ViewmodelDisableController", "CustomCharmsController", "CustomWrapsController", "CustomWeaponsController", "CustomCrosshair", "GameCrosshair", "CosmeticsChangerController", "EnemySkinChangerController", "PlayerTargetList", "UnlockAllCosmeticsController", "BackpackRewardFixController", "UnlockEmotesController", "RankedCharmOverrideController", "SkinIconHooks", "SkinPreviewController", "SkinChanger", "FinisherChangerController", "CosmeticCatalog", "CharmAliasRegistry", "CloudConfigsController", "ShootSound", "HitSound", "SoundLibrary", "shutdown", "FrameLoops", "reset", "Defer", "thread_stop_all", "events_destroy", "clear_all", "Connections", "sweep", "restore", "@game/rivals/core/WindowShell", "Solix Hub", "fps", "ping", "time", "setthreadidentity", "setidentity", "setthreadcontext", "set_thread_identity", "getthreadidentity", "getidentity", "getthreadcontext", "ui", " / ", "[solix-ui] subtab: ", "[solix-ui] section: ", "[solix-ui] merge_cdn_ui_fonts start", "[solix-ui] merge_cdn_ui_fonts done", "[solix-ui] window created", "[solix-ui] tab: ", "[solix-ui] CreateSettingsPage start", "[solix-ui] CreateSettingsPage done", "@game/rivals/core/Translations", "Auto", "@game/rivals/core/PageShells", "Silent Aim", "Aim Assist", "Miscellaneous", "general", "specific gun", "target", "main", "flick", "fov", "exploits", "melee", "kill aura", "throwables", "[solix-ui] phase: combat shell early", "Main", "Visuals", "movement", "movement recorder", "animation player", "character", "third person", "spinbot", "anti aim", "highlight", "override appearance", "china hat", "auras", "sound visualizer", "sound visualizer footsteps", "sound visualizer other", "Localplayer Spoof", "Enemy Spoof", "Extra", "auto queue", "auto ban", "auto pickup", "auto respawn", "auto heal", "auto loadout", "auto vote map", "auto weapon swap", "auto chat spam", "auto rematch", "auto claim"
+																												return v161:GetCharacterConnections(arg2)
+																											end
+
+																											handlers.avatar_spoofer_disconnect_character = function(arg2)
+																												return v161:DisconnectCharacter(arg2)
+																											end
+
+																											handlers.avatar_spoofer_stop_persistent = function()
+																												return v161:StopPersistent()
+																											end
+
+																											handlers.avatar_spoofer_start_persistent = function(arg2, arg3)
+																												return v161:StartPersistent(arg2, arg3)
+																											end
+
+																											handlers.avatar_spoofer_apply_appearance_once = function(arg2, arg3)
+																												return v161:ApplyAppearanceOnce(arg2, arg3)
+																											end
+
+																											handlers.avatar_spoofer_restore_appearance_once = function(arg2)
+																												return v161:RestoreAppearanceOnce(arg2)
+																											end
+
+																											handlers.avatar_spoofer_teardown = function(arg2)
+																												return v161:Teardown(arg2)
+																											end
+
+																											handlers.avatar_spoofer_apply = function()
+																												return v161:Apply()
+																											end
+
+																											handlers.avatar_spoofer_disable = function()
+																												return v161:Disable()
+																											end
+
+																											handlers.avatar_spoofer_enable = function()
+																												return v161:Enable()
+																											end
+
+																											handlers.avatar_spoofer_on_user_id_changed = function(arg2)
+																												return v161:OnUserIdChanged(arg2)
+																											end
+
+																											handlers.avatar_spoofer_set_enabled = function(arg2)
+																												return v161:SetEnabled(arg2)
+																											end
+
+																											local tbl40 = {
+																												settings = ss,
+																												miscSettings = misc,
+																												functions = handlers,
+																												localPlayer = v43,
+																												safeFind = spill_14618.safeFind,
+																												connect = spill_14618.create,
+																												disconnect = spill_14618.disconnect,
+																												deferTask = deferKey,
+																											}
+
+																											local v162 = v("@game/rivals/feature/spoofers/LeaderboardSpooferController").new(tbl40)
+																											handlers.LeaderboardSpoofer = v162
+
+																											handlers.leaderboard_spoofer_get_controller = function()
+																												return v162:GetController()
+																											end
+
+																											handlers.leaderboard_spoofer_get_display = function()
+																												return v162:GetDisplay()
+																											end
+
+																											handlers.leaderboard_spoofer_for_each_display = function(arg2)
+																												return v162:ForEachDisplay(arg2)
+																											end
+
+																											handlers.leaderboard_spoofer_patch_serial = function(arg2)
+																												return v162:PatchSerial(arg2)
+																											end
+
+																											local function leaderboardSpooferPatchDisplay(arg2)
+																												return v162:PatchDisplay(arg2)
+																											end
+
+																											handlers.leaderboard_spoofer_patch_display = leaderboardSpooferPatchDisplay
+																											handlers.leaderboard_spoofer_refresh_displays = v162.RefreshDisplaysBound
+
+																											local function leaderboardSpooferIsAnyEnabled()
+																												return v162:IsAnyEnabled()
+																											end
+
+																											handlers.leaderboard_spoofer_is_any_enabled = leaderboardSpooferIsAnyEnabled
+
+																											handlers.leaderboard_spoofer_enable = function()
+																												return v162:Enable()
+																											end
+
+																											handlers.leaderboard_spoofer_apply_patch_all = function(arg2)
+																												return v162:ApplyPatchAll(arg2)
+																											end
+
+																											handlers.leaderboard_spoofer_disable = function()
+																												return v162:Disable()
+																											end
+
+																											handlers.leaderboard_spoofer_sync_hooks = function()
+																												return v162:SyncHooks()
+																											end
+
+																											local tbl41 = {
+																												settings = ss,
+																												miscSettings = misc,
+																												functions = handlers,
+																												services = { ReplicatedStorage = v90 },
+																												localPlayer = v43,
+																												safeFind = spill_14618.safeFind,
+																												getDescendants = nameSpooferGetPlayerListSlotsCon,
+																												uiDebug = debug_,
+																											}
+
+																											local v163 = v("@game/rivals/feature/spoofers/ProfileSpooferController").new(tbl41)
+																											handlers.ProfileSpoofer = v163
+
+																											handlers.profile_spoofer_is_local_player = function(arg2)
+																												return v163:IsLocalPlayer(arg2)
+																											end
+
+																											handlers.profile_spoofer_factory_defaults = function()
+																												return v163:FactoryDefaults()
+																											end
+
+																											handlers.profile_spoofer_get_rank_names = function()
+																												return v163:GetRankNames()
+																											end
+
+																											handlers.profile_spoofer_get_elo = function(arg2)
+																												return v163:GetElo(arg2)
+																											end
+
+																											handlers.profile_spoofer_get_leaderboard_rank = function(arg2)
+																												return v163:GetLeaderboardRank(arg2)
+																											end
+
+																											handlers.profile_spoofer_format_winrate = function(arg2)
+																												return v163:FormatWinrate(arg2)
+																											end
+
+																											handlers.profile_spoofer_game_require = function(arg2)
+																												return v163:GameRequire(arg2)
+																											end
+
+																											handlers.profile_spoofer_sync_from_library = function()
+																												return v163:SyncFromLibrary()
+																											end
+
+																											handlers.profile_spoofer_install_standalone_handlers = function()
+																												return v163:InstallStandaloneHandlers()
+																											end
+
+																											handlers.profile_spoofer_sync_genv = function()
+																												return v163:SyncGenv()
+																											end
+
+																											handlers.profile_spoofer_is_enabled = function()
+																												return v163:IsEnabled()
+																											end
+
+																											handlers.profile_spoofer_is_local_page = function(arg2)
+																												return v163:IsLocalPage(arg2)
+																											end
+
+																											handlers.profile_spoofer_get_view_profile_module = function()
+																												return v163:GetViewProfileModule()
+																											end
+
+																											handlers.profile_spoofer_find_profile_page = function()
+																												return v163:FindProfilePage()
+																											end
+
+																											handlers.profile_spoofer_apply_rank_icon = function(arg2)
+																												return v163:ApplyRankIcon(arg2)
+																											end
+
+																											handlers.profile_spoofer_apply_favorites = function(arg2)
+																												return v163:ApplyFavorites(arg2)
+																											end
+
+																											handlers.profile_spoofer_apply_wins_tab = function(arg2)
+																												return v163:ApplyWinsTab(arg2)
+																											end
+
+																											handlers.profile_spoofer_apply_local = function(arg2, arg3)
+																												return v163:ApplyLocal(arg2, arg3)
+																											end
+
+																											handlers.profile_spoofer_apply = function(arg2, arg3)
+																												return v163:Apply(arg2, arg3)
+																											end
+
+																											handlers.profile_spoofer_install_switch_hook = function(arg2)
+																												return v163:InstallSwitchHook(arg2)
+																											end
+
+																											handlers.profile_spoofer_restore_switch_hook = function(arg2)
+																												return v163:RestoreSwitchHook(arg2)
+																											end
+
+																											handlers.profile_spoofer_restore_fetch_hook = function(arg2)
+																												return v163:RestoreFetchHook(arg2)
+																											end
+
+																											handlers.profile_spoofer_clear_spoofed_instances = function(arg2)
+																												return v163:ClearSpoofedInstances(arg2)
+																											end
+
+																											local function profileSpooferRefetchLocal(arg2)
+																												return v163:RefetchLocal(arg2)
+																											end
+
+																											handlers.profile_spoofer_refetch_local = profileSpooferRefetchLocal
+
+																											handlers.profile_spoofer_hook_fetch = function(arg2)
+																												return v163:HookFetch(arg2)
+																											end
+
+																											handlers.profile_spoofer_get_page_instance = function()
+																												return v163:GetPageInstance()
+																											end
+
+																											handlers.profile_spoofer_install = function()
+																												return v163:Install()
+																											end
+
+																											handlers.profile_spoofer_refresh = function()
+																												return v163:Refresh()
+																											end
+
+																											handlers.profile_spoofer_set_enabled = function(arg2)
+																												return v163:SetEnabled(arg2)
+																											end
+
+																											local function profileSpooferEnsureRankIconModu()
+																												return v163:EnsureRankIconModule()
+																											end
+
+																											handlers.profile_spoofer_ensure_rank_icon_module = profileSpooferEnsureRankIconModu
+
+																											handlers.profile_spoofer_ensure_weapon_slot_module = function()
+																												return v163:EnsureWeaponSlotModule()
+																											end
+
+																											handlers.profile_spoofer_ensure_duel_library = function()
+																												return v163:EnsureDuelLibrary()
+																											end
+
+																											handlers.profile_spoofer_get_config = function()
+																												return v163:GetConfig()
+																											end
+
+																											handlers.profile_spoofer_get_favorite_weapons = function(arg2)
+																												return v163:GetFavoriteWeapons(arg2)
+																											end
+
+																											handlers.profile_spoofer_seed_from_defaults = function(arg2)
+																												return v163:SeedFromDefaults(arg2)
+																											end
+
+																											handlers.profile_spoofer_bootstrap_defaults = function()
+																												return v163:BootstrapDefaults()
+																											end
+
+																											v163:Bootstrap()
+																											local v164 = v("@game/rivals/ui/misc/MiscAutomationUi")
+																											local v165 = v("@game/rivals/ui/misc/KillSayUi")
+																											local v166 = v("@game/rivals/ui/misc/SpoofersUiTail")
+
+																											local v167 = v164.new({
+																												settings = ss,
+																												miscSettings = misc,
+																												uiRefs = uiRefs,
+																												functions = handlers,
+																												library = v119,
+																												uiDebug = debug_,
+																											})
+
+																											local function fn83(arg2, arg3)
+																												return v167:RunStep(arg2, arg3)
+																											end
+
+																											local v168 = v165.new({
+																												settings = ss,
+																												miscSettings = misc,
+																												uiRefs = uiRefs,
+																												functions = handlers,
+																												library = v119,
+																												runStep = fn83,
+																											})
+
+																											local v169 = v166.new({
+																												settings = ss,
+																												miscSettings = misc,
+																												uiRefs = uiRefs,
+																												functions = handlers,
+																												uiDebug = debug_,
+																												loadDump = solixLoadDump,
+																												spawn = task.spawn,
+																												runStep = fn83,
+																												syncAutomation = function()
+																													v167:SyncAutomation()
+																												end,
+																											})
+
+																											handlers.MiscAutomationUi = v167
+																											handlers.KillSayUi = v168
+																											handlers.SpoofersUiTail = v169
+
+																											handlers.update_kill_say_ui = function()
+																												return v168:UpdateUi()
+																											end
+
+																											v167:Build()
+																											v168:Build()
+																											v169:Build()
+																											local new6 = v("@game/rivals/feature/movement/MovementBootController").new
+
+																											local tbl42 = {
+																												settings = ss,
+																												functions = handlers,
+																												library = v119,
+																												localPlayer = v43,
+																												connect = spill_14618.create,
+																												disconnect = spill_14618.disconnect,
+																												defer = task.defer,
+																												deferKey = deferKey,
+																												wait = task.wait,
+																											}
+
+																											local v170 = "function"
+																											local v171
+
+																											if type(identifyexecutor) ~= v170 then
+																												v171 = nil
+																											else
+																												v171 = identifyexecutor
+																											end
+
+																											tbl42.identifyExecutor = v171 or nil
+																											local v172 = new6(tbl42)
+																											handlers.MovementBoot = v172
+																											v172:Start()
+																											n155 = 79084399
+																										end
+
+																										local v134 = bit32.bxor(spill_14618.v80, 210624313)
+																										fn81(v134)
+																									end
+
+																									do
+																										local tbl26 = {
+																											settings = ss,
+																											functions = handlers,
+																											library = v119,
+																											services = { HttpService = v67 },
+																											debug = { config = solixConfigDebugFn, begin = fn64, ui = debug_, dump = solixConfigDump },
+																										}
+
+																										v("@game/rivals/core/ConfigManager").new(tbl26):Bridge()
+																									end
+
+																									return
+																								end
+																							end
+
+																							if join11 then
+																								SOLIX_STUB("devirt: symbolic value store into proto array [dead] (at 138:555)")
+																							end
+																						end
+
+																						SOLIX_STUB("devirt: corrupt/encrypted register index 14486 [live] (at 138:3061)") do return end
+																					end
+
+																					n123 = 288898045
+																					local fn75
+
+																					fn75 = function(arg)
+																						local v77 = "function"
+
+																						if type(getgenv) == v77 then
+																							pcall(function()
+																								getgenv().solix_last_error = tostring(arg)
+																							end)
+																						end
+
+																						local v78 = "function"
+																						if type(handlers.error_logger) ~= v78 then
+																							return tostring(arg)
+																						end
+																						return handlers.error_logger(arg, "boot")
+																					end
+
+																					local ok2
+																					ok2 = xpcall(fn74, fn75) if SOLIX_GENV then SOLIX_GENV.SOLIX_LOAD_SECONDS = os.clock() - (SOLIX_T0 or os.clock()) SOLIX_GENV.SOLIX_LOAD_MARKS = solixLoadMarks end -- [opt] load timing for solix_load.lua / solix_prof.lua
+																					debug_("[solix-ui] script sync body end")
+																					solixLoadDump("sync-end")
+
+																					v("@game/rivals/core/ConfigAutoLoad").new({
+																						settings = ss,
+																						getgenv = getgenv,
+																						spawn = task.spawn,
+																						delay = task.delay,
+																						clock = os.clock,
+																						waitForBootGate = v("@game/rivals/core/ConfigManager").waitForBootGate,
+																						debug = { ui = debug_, load = solixLoadDump, config = solixConfigDump },
+																					}):Run(ok2)
+
+																					return
+end)
+<div id="preview-all"><div class="button" onclick="Qb('T',1)">Show the full file...</div></div>
